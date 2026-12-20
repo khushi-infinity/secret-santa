@@ -1,12 +1,11 @@
-import { useState, type FormEvent } from 'react';
-import { Check, Copy, Link2, LogOut, Plus, Shuffle, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { Check, Copy, Link2, LogOut, Shuffle, Trash2 } from 'lucide-react';
 import type { SessionSnapshot } from '../shared/types';
 import { ChristmasStickerBackdrop, HollyDoodle } from './DoodleStickers';
 
 interface RoomLobbyViewProps {
   snapshot: SessionSnapshot;
   busy: boolean;
-  onAddManualParticipant: (name: string) => Promise<void>;
   onRemoveParticipant: (participantId: string) => Promise<void>;
   onShuffle: () => Promise<void>;
   onLeaveRoom: () => Promise<void>;
@@ -16,7 +15,6 @@ interface RoomLobbyViewProps {
 export function RoomLobbyView({
   snapshot,
   busy,
-  onAddManualParticipant,
   onRemoveParticipant,
   onShuffle,
   onLeaveRoom,
@@ -25,8 +23,6 @@ export function RoomLobbyView({
   const { room, me } = snapshot;
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
-  const [guestName, setGuestName] = useState('');
-  const [guestError, setGuestError] = useState('');
 
   const needMore = Math.max(0, 3 - room.participants.length);
   const inviteUrl = `${window.location.origin}/?room=${encodeURIComponent(room.code)}`;
@@ -45,21 +41,6 @@ export function RoomLobbyView({
     setFlag(true);
     onCopyFeedback(label);
     setTimeout(() => setFlag(false), 1800);
-  }
-
-  async function handleAddGuest(e: FormEvent) {
-    e.preventDefault();
-    setGuestError('');
-    if (!guestName.trim()) {
-      setGuestError('Type a name first.');
-      return;
-    }
-    try {
-      await onAddManualParticipant(guestName.trim());
-      setGuestName('');
-    } catch (err) {
-      setGuestError(err instanceof Error ? err.message : 'Could not add name.');
-    }
   }
 
   return (
@@ -152,35 +133,6 @@ export function RoomLobbyView({
               );
             })}
           </ul>
-
-          {/* Host quick add person */}
-          {me.isHost && (
-            <form onSubmit={handleAddGuest} className="mt-4 flex gap-2">
-              <label className="sr-only" htmlFor="add-person-input">
-                Add a friend&apos;s name
-              </label>
-              <input
-                id="add-person-input"
-                type="text"
-                value={guestName}
-                onChange={(e) => setGuestName(e.target.value)}
-                placeholder="Add a name…"
-                maxLength={40}
-                className="min-w-0 flex-1 rounded-xl border-2 border-[#D6C9B0] bg-[#FFFDF6] px-3.5 py-2 text-sm text-[#1C2E26] placeholder:text-[#96A29B] focus:border-[#1C2E26] focus:outline-none"
-              />
-              <button
-                type="submit"
-                disabled={busy}
-                className="inline-flex items-center gap-1 rounded-xl border-2 border-[#1C2E26] bg-[#FFFDF6] px-3.5 py-2 text-xs font-semibold text-[#1C2E26] whitespace-nowrap cursor-pointer hover:bg-[#F5EBD7]"
-              >
-                <Plus className="h-4 w-4" />
-                Add
-              </button>
-            </form>
-          )}
-          {guestError && (
-            <p className="mt-1.5 text-xs font-medium text-[#C42430]">{guestError}</p>
-          )}
         </div>
 
         {/* Shuffle Button or Waiting State */}
@@ -198,7 +150,7 @@ export function RoomLobbyView({
               </button>
               {needMore > 0 && (
                 <p className="font-hand mt-2 text-center text-xl font-semibold text-[#5C6F65]">
-                  add {needMore} more {needMore === 1 ? 'person' : 'people'} to draw!
+                  waiting for {needMore} more {needMore === 1 ? 'person' : 'people'} to join!
                 </p>
               )}
             </>

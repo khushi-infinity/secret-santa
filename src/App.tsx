@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { normalizeRoomCode } from './shared/santaLogic';
 import type { SavedRoomTicket, ServerWsEvent, SessionSnapshot } from './shared/types';
 import {
-  addManualParticipantApi,
   createRoomApi,
   fetchRoomStateApi,
   joinRoomApi,
@@ -247,17 +246,6 @@ export default function App() {
     }
   }
 
-  async function handleAddManualParticipant(name: string) {
-    if (!snapshot || !roomToken) return;
-    setBusy(true);
-    try {
-      const res = await addManualParticipantApi(snapshot.room.code, roomToken, name, []);
-      setSnapshot(res.snapshot);
-    } finally {
-      setBusy(false);
-    }
-  }
-
   async function handleRemoveParticipant(participantId: string) {
     if (!snapshot || !roomToken) return;
     setBusy(true);
@@ -373,7 +361,6 @@ export default function App() {
         <RoomLobbyView
           snapshot={snapshot}
           busy={busy}
-          onAddManualParticipant={handleAddManualParticipant}
           onRemoveParticipant={handleRemoveParticipant}
           onShuffle={handleShuffle}
           onLeaveRoom={handleLeaveRoom}
