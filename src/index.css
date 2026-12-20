@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-hand: "Caveat", cursive, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: #FFFDF6;
+  --color-paper-warm: #FDF6E8;
+  --color-pine: #1F543D;
+  --color-pine-dark: #153B2B;
+  --color-holly: #C42430;
+  --color-holly-dark: #9C1823;
+  --color-gold: #D9A434;
+  --color-ink: #1C2E26;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-hand {
+    font-family: var(--font-hand);
+  }
+}
+
+/* Subtle dot-grid sketchbook paper texture */
+.paper-bg {
+  background-color: #FFFDF6;
+  background-image: radial-gradient(#E6DAC3 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Physical taped Christmas sticker look */
+.sticker-card {
+  background: #ffffff;
+  border-radius: 22px;
+  border: 2px solid #EDE3D0;
+  box-shadow: 0 10px 24px -8px rgba(28, 46, 38, 0.16), 0 2px 6px rgba(28, 46, 38, 0.06);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sticker-btn {
+  box-shadow: 0 5px 0 rgba(28, 46, 38, 0.22);
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.sticker-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 rgba(28, 46, 38, 0.2);
+}
+
+.sticker-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(28, 46, 38, 0.22);
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-6px) rotate(var(--r, 0deg)); }
+}
+
+@keyframes giftBounce {
+  0%, 100% { transform: rotate(-4deg) scale(1); }
+  50% { transform: rotate(4deg) scale(1.06); }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.9) translateY(12px); }
+  70% { opacity: 1; transform: scale(1.02) translateY(-3px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes confettiDrop {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translate3d(var(--tx, 40px), var(--ty, 220px), 0) rotate(var(--rot, 540deg)) scale(0.6); }
+}
+
+@keyframes snowfall {
+  0% { transform: translate3d(0, -10vh, 0); }
+  50% { transform: translate3d(var(--drift, 14px), 50vh, 0); }
+  100% { transform: translate3d(0, 110vh, 0); }
+}
+
+.animate-sticker-float {
+  animation: gentleFloat var(--dur, 5.5s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.animate-gift-bounce {
+  animation: giftBounce 0.55s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-confetti {
+  animation: confettiDrop var(--dur, 1.4s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-snowfall {
+  animation: snowfall var(--duration, 16s) linear var(--delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sticker-float,
+  .animate-gift-bounce,
+  .animate-confetti,
+  .animate-snowfall {
+    animation: none !important;
+  }
+  .animate-pop-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
